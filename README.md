@@ -1,15 +1,13 @@
-## 📚 Reading List → Notion Summary
+# n8n Automations
 
-Triggered by a webhook (e.g. from Raindrop or a browser extension).
-Fetches the page content, summarizes it with AI, and saves it to a Notion database.
+A collection of personal n8n automation workflows.
 
-### Prerequisites
-- n8n instance (cloud or self-hosted)
-- OpenAI API key
-- Notion integration connected in n8n
+## Workflows
 
-### How to import
-1. Download the `.json` file
-2. In n8n, go to Workflows → Import → paste or upload the file
-3. Set up your credentials (OpenAI, Notion)
+### 📊 Invoice Tracker
+Syncs unpaid invoices to Google Sheets and sends Gmail alerts for overdue payments.
+[View →](./invoice-tracker/)
 
+### 📚 Reading List to Notion
+Fetches a webpage, summarizes it with AI, and saves it to Notion.
+[View →](./reading-list-to-notion/)
