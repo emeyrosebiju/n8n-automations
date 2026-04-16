@@ -13,5 +13,3 @@ Fetches the page content, summarizes it with AI, and saves it to a Notion databa
 2. In n8n, go to Workflows → Import → paste or upload the file
 3. Set up your credentials (OpenAI, Notion)
 
-### Screenshot
-<img width="1256" height="477" alt="Screenshot 2026-04-12 at 18 06 45" src="https://github.com/user-attachments/assets/b6132a06-9a4b-4f1d-a128-ce19fc8ab190" />
