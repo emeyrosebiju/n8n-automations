@@ -1,0 +1,324 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "18d21de7-574d-4ce4-bed5-df1560a4ac81",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5b079a98-4d34-4c94-a7b0-265fd6ef85f7",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "unpaid",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "3d4e5446-6bed-435d-906c-aa60578399ab",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1JMD7xfbpLZNPD7qKFm9BC9maUxK5yvcRpVMD82DoDZA",
+          "mode": "list",
+          "cachedResultName": "Bexio Invoice Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JMD7xfbpLZNPD7qKFm9BC9maUxK5yvcRpVMD82DoDZA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JMD7xfbpLZNPD7qKFm9BC9maUxK5yvcRpVMD82DoDZA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Invoice Number": "={{ $json.invoice_number }}",
+            "Contact": "={{ $json.contact }}",
+            "Amount": "={{ $json.amount }}",
+            "Currency": "={{ $json.currency }}",
+            "Status": "={{ $json.status }}",
+            "Due Date": "={{ $json.due_date }}",
+            "Due Days": "={{ $json.due_days }}",
+            "Is Overdue": "={{ $json.is_overdue }}"
+          },
+          "matchingColumns": [
+            "Invoice Number"
+          ],
+          "schema": [
+            {
+              "id": "Invoice Number",
+              "displayName": "Invoice Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Currency",
+              "displayName": "Currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Due Date",
+              "displayName": "Due Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Due Days",
+              "displayName": "Due Days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Is Overdue",
+              "displayName": "Is Overdue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        0
+      ],
+      "id": "3957b53f-ffe5-4cc1-a859-43865625235e",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "JeeF9thQbaWceRyY",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6aa80679-46bc-4eb4-9ebe-2226c2ac2a06",
+              "leftValue": "={{ $json['Due Days'] }}",
+              "rightValue": 30,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        832,
+        0
+      ],
+      "id": "4da394a5-7822-4619-8bd1-40f98dd47df2",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "emey6463@gmail.com",
+        "subject": "=⚠️ Overdue Invoice: {{ $json['Invoice Number'] }}",
+        "emailType": "text",
+        "message": "=Hi,  This invoice is overdue by {{ $json['Due Days'] }} days:  Invoice: {{ $json['Invoice Number'] }} Client: {{ $json['Contact'] }} Amount: {{ $json['Amount'] }} {{ $json['Currency'] }} Due Date: {{ $json['Due Date'] }}  Please follow up.  — Bexio Invoice Tracker",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        -96
+      ],
+      "id": "5b71b882-9c01-4c0c-b034-360b18e1eae8",
+      "name": "Send a message",
+      "webhookId": "dc3c6e97-ecff-4343-bdd6-32df75739702",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "mrATO2rdYl98R97D",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date();\n\nconst invoices = [\n  {\n    id: 1,\n    invoice_number: \"INV-001\",\n    contact_name: \"Schmidt GmbH\",\n    amount: 1200.00,\n    currency: \"EUR\",\n    status: \"paid\",\n    due_date: \"2026-03-01\"\n  },\n  {\n    id: 2,\n    invoice_number: \"INV-002\",\n    contact_name: \"Müller Studio\",\n    amount: 850.00,\n    currency: \"EUR\",\n    status: \"unpaid\",\n    due_date: \"2026-03-15\"\n  },\n  {\n    id: 3,\n    invoice_number: \"INV-003\",\n    contact_name: \"Weber Events\",\n    amount: 2300.00,\n    currency: \"EUR\",\n    status: \"unpaid\",\n    due_date: \"2026-02-10\"\n  },\n  {\n    id: 4,\n    invoice_number: \"INV-004\",\n    contact_name: \"Braun Consulting\",\n    amount: 500.00,\n    currency: \"EUR\",\n    status: \"paid\",\n    due_date: \"2026-04-01\"\n  }\n];\n\nreturn invoices.map(inv => {\n  const due = new Date(inv.due_date);\n  const diffDays = Math.floor((today - due) / (1000 * 60 * 60 * 24));\n  const daysOverdue = inv.status === 'unpaid' && diffDays > 0 ? diffDays : 0;\n  \n  return {\n    json: {\n      invoice_number: inv.invoice_number,\n      contact: inv.contact_name,\n      amount: inv.amount,\n      currency: inv.currency,\n      status: inv.status,\n      due_date: inv.due_date,\n      due_days: daysOverdue,\n      is_overdue: daysOverdue > 30 ? \"Yes\" : \"No\"\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "1239662c-7d84-4986-9e28-88b11c7b8dbd",
+      "name": "Mock Invoice API"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Mock Invoice API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock Invoice API": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "664d7c82-7818-4f9f-98d8-fe65dc97193e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bbc0c8e95a3862bf6f48758b333ed497ebb3713ce8d36725fa8c26d2ea08df4a"
+  },
+  "id": "n53TKLm8hzX1blwT",
+  "tags": []
+}
